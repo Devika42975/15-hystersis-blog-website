@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBlog - Your Daily Tech Insights</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-icon">📝</span>
+                <span class="logo-text">TechBlog</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#blogs" class="nav-link">Blogs</a></li>
+                <li><a href="#categories" class="nav-link">Categories</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="navbar-controls">
+                <button id="dark-mode-toggle" class="dark-mode-btn" title="Toggle Dark Mode">
+                    <span class="mode-icon">🌙</span>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to TechBlog</h1>
+            <p class="hero-subtitle">Explore insightful articles on web development, programming, and technology trends</p>
+            <button class="cta-button" onclick="document.getElementById('blogs').scrollIntoView({behavior: 'smooth'})">
+                Start Reading
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="blogs-section" id="blogs">
+                <h2 class="section-title">Latest Blogs</h2>
+                
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label for="category-filter">Filter by Category:</label>
+                        <select id="category-filter" class="category-select">
+                            <option value="all">All Categories</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="JavaScript">JavaScript</option>
+                            <option value="CSS">CSS</option>
+                            <option value="React">React</option>
+                            <option value="Python">Python</option>
+                        </select>
+                    </div>
+                    <div class="sort-group">
+                        <label for="sort-filter">Sort by:</label>
+                        <select id="sort-filter" class="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Blog Grid -->
+                <div class="blog-grid" id="blog-grid">
+                    <!-- Blog cards will be dynamically generated here -->
+                </div>
+
+                <!-- Load More Button -->
+                <div class="load-more-container">
+                    <button id="load-more-btn" class="load-more-btn">Load More Blogs</button>
+                </div>
+
+                <!-- No Results Message -->
+                <div id="no-results" class="no-results hidden">
+                    <p>No blogs found matching your criteria. Try adjusting your filters.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Search Widget -->
+            <div class="widget search-widget">
+                <h3 class="widget-title">Search Blogs</h3>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    class="search-input" 
+                    placeholder="Search by title or content..."
+                >
+            </div>
+
+            <!-- Categories Widget -->
+            <div class="widget categories-widget" id="categories">
+                <h3 class="widget-title">Categories</h3>
+                <ul class="categories-list" id="categories-list">
+                    <!-- Categories will be dynamically generated here -->
+                </ul>
+            </div>
+
+            <!-- Recent Posts Widget -->
+            <div class="widget recent-posts-widget">
+                <h3 class="widget-title">Recent Posts</h3>
+                <ul class="recent-posts-list" id="recent-posts">
+                    <!-- Recent posts will be dynamically generated here -->
+                </ul>
+            </div>
+
+            <!-- Subscribe Widget -->
+            <div class="widget subscribe-widget">
+                <h3 class="widget-title">Subscribe</h3>
+                <p class="widget-text">Get the latest blogs delivered to your inbox.</p>
+                <form class="subscribe-form" id="subscribe-form">
+                    <input 
+                        type="email" 
+                        class="subscribe-input" 
+                        placeholder="Your email..."
+                        required
+                    >
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+            </div>
+        </aside>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <h2 class="section-title">About TechBlog</h2>
+            <div class="about-content">
+                <p>TechBlog is a platform dedicated to sharing knowledge about web development, programming, and technology. Our mission is to help developers and tech enthusiasts stay updated with the latest trends and best practices.</p>
+                <p>We publish regular articles covering topics from beginner to advanced levels, with practical examples and real-world applications.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Get In Touch</h2>
+            <form class="contact-form" id="contact-form">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        placeholder="Your Name" 
+                        class="form-input"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <input 
+                        type="email" 
+                        placeholder="Your Email" 
+                        class="form-input"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <textarea 
+                        placeholder="Your Message" 
+                        class="form-textarea"
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modal for Blog Detail -->
+    <div id="blog-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-header">
+                <img id="modal-image" src="" alt="" class="modal-image">
+            </div>
+            <div class="modal-body">
+                <h2 id="modal-title"></h2>
+                <div class="modal-meta">
+                    <span id="modal-author" class="meta-item">By Author</span>
+                    <span id="modal-date" class="meta-item">Date</span>
+                    <span id="modal-category" class="meta-item category-badge">Category</span>
+                </div>
+                <div id="modal-content" class="modal-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="scroll-to-top hidden" title="Scroll to Top">
+        ↑
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechBlog</h4>
+                    <p>Your daily source for tech insights and development tips.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#blogs">Blogs</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="#" class="social-link" title="Facebook">f</a>
+                        <a href="#" class="social-link" title="LinkedIn">in</a>
+                        <a href="#" class="social-link" title="GitHub">⚙</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TechBlog. All rights reserved. | Made with ❤️ by Tech Enthusiasts</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
